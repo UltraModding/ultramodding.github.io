@@ -1,9 +1,8 @@
 ---
 title: 1. Making a BepInEx Plugin
 sidebar_position: 1
-description: ""
+description: "Create, build and test your first Hello World BepInEx plugin"
 ---
-import { themes as prismThemes } from 'prism-react-renderer';
 
 # Making a BepInEx Plugin
 
@@ -17,11 +16,20 @@ Make sure you've completed the [Installation & Setup](../Setup/installation.mdx)
 
 ## Creating the Project
 
+Why?\
+You need a project to make your ULTRAKILL mod, so we create a Library that BepInEx will load
+
+When?\
+You do this once per new mod.
+
 1. **Open JetBrains Rider** and click **New Solution**
 2. **Select Class Library** from the project types
+    - A Class Library compiles into a `.dll` that BepInEx can load into ULTRAKILL, a Console Application builds a `.exe` file instead
 3. **Configure your project**:
-   - Set the **Solution name** to something like `MyFirstMod`
-   - Set the **Target Framework** to `netstandard2.1` (this is what ULTRAKILL uses)
+    - Set the **Solution name** to something like `MyFirstMod`
+    - Set the **Target Framework** to `netstandard2.1`
+        - ULTRAKILL's runtime supports .NET Standard 2.1 so picking a newer framework would let your mod compile against APIs that don't exist causing errors.
+
 ![](./img/RiderMyFirstMod.png)
 4. **Click Create**
 
@@ -51,10 +59,15 @@ If the editor looks overwhelming, don't worry, you only need to focus on the fil
 The Explorer shows all the files and folders in your project. You'll use it to navigate between your `.cs` files and open new ones.
 
 - **Single-click** a file to preview it, **double-click** to open it properly in the editor
-- **Right-click** a file or folder to get options like rename, delete, or add a new file
+- **Right-clicking a file** To get options like rename, delete
+    - To rename do Refactor -> Rename (Or Select it and press F2)
+        - Refactoring replaces any code that references the old name with the new
+        - To delete do Edit -> Delete
+- **Right-clicking a folder** This opens a menu that allows you to add new files, or other things
+    - To add a file you do Add -> Class to make a new file
 
 :::tip
-If you can't see the Explorer, press `Alt+1` to open it.
+If you can't see the Explorer, press `Alt+1` to open it, you can also press it to close the explorer.
 :::
 
 ### The Builder
@@ -71,7 +84,12 @@ Always check the Builder output after compiling a successful build shows `Build 
 
 ### Adding References
 
-Your mod needs to reference BepInEx and ULTRAKILL's assemblies so you can code
+Why?\
+A new C# project only knows C#'s standard types (string, int).\
+Referencing these `.dll` files tells the compiler and Rider's autocomplete where BepInEx, unity and ULTRAKILL classes live so your code compiles.
+
+When?\
+Added dependencies are saved, so you only need to do it once per-project, OR when you need another part of unity like UI or Audio, or even another mod!
 
 1. **Right-click Dependencies** in the Solution Explorer > **Reference...**
 ![RiderReferenceAdding](./img/RiderReferenceAdding.png)
@@ -81,22 +99,30 @@ Your mod needs to reference BepInEx and ULTRAKILL's assemblies so you can code
     - First add the BepInEx dlls
         - In the ULTRAKILl dir, Open BepInEx, then core
         - Hold CTRL then click `BepInEx.dll` and `0Harmony.dll`
+            - `BepInEx.dll` gets you `[BepInPlugin]`, `BaseUnityPlugin`, and `ManualLogSource`
+            - `0Harmony.dll` gets you runtime method patching (used in later lessons)
         - Press Ok
     - Reopen the menu
     - Now adding the ULTRAKILL dlls
         - In the ULTRAKILL dir, Open ULTRAKILL_Data, then Managed
+        - Note: Unity splits its APIs into modules
         - Hold CTRL then click: 
         - `Assembly-CSharp.dll` (Ultrakill's code)
         - `UnityEngine.dll` (Unity's code)
-        - `UnityEngine.CoreModule.dll` (Unity's core code)
+        - `UnityEngine.CoreModule.dll`
+            - This holds things like `GameObject`, `MonoBehaviour`, and `Vector3`
         - `UnityEngine.InputLegacyModule.dll` (For basic input for this tutorial)
+            - This holds `Input` for keyboard checks.
         - Finally press Ok
 
 ---
 
 ## Writing the Plugin
 
-Every BepInEx plugin needs two things: a `[BepInPlugin]` attribute and a class that extends `BaseUnityPlugin`. Rename the default `Class1.cs` file to `Plugin.cs`, then write the following:
+Every BepInEx plugin needs two things: a `[BepInPlugin]` attribute and a class that extends `BaseUnityPlugin`. Write the following:
+
+Lost?\
+If you forgot how to rename, you can refer to here [the explorer](./first-mod#the-explorer)
 
 ```csharp
 using BepInEx;
@@ -119,7 +145,21 @@ namespace MyFirstMod
 }
 ```
 
-### Plugin Explained
+### Plugin Explained from top down
+
+#### The `using`s
+
+Usings is C#'s way of bringing in code, it lets you write short names like `BaseUnityPlugin` instead of `BepInEx.BaseUnityPlugin`.\
+You put Usings on the top of any `.cs` file that needs types from another namespace.\
+Rider can add missing `using` lines for you with `Alt+Enter`
+
+#### Namespace
+
+A `namespace` groups your mod's classes under one name so your `Plugin` doesn't clash with another mod's `Plugin` or a game class with the same name.\
+Wrap every `.cs` file in your project in your mod's namespace. Rider creates it automatically when you add a new class.\
+Files inside `MyFirstMod` can see eachother directly, and any outside file that wants to use your code adds `using MyFirstMod;`
+
+#### BepInPlugin
 
 The three strings in `[BepInPlugin]` are:
 - **GUID**: A unique ID for your mod, convention is `yourname.gamename.modname`. This should be unique, if two mods share the same GUID BepInEx will refuse to load one of them
@@ -145,7 +185,7 @@ This declares a `Log` variable that the whole class can use. Making it `static` 
 private void Awake()
 {
     Log = Logger;
-    Logger.LogInfo("Hello world!");
+    Log.LogInfo("Hello world!");
 }
 ```
 
@@ -162,9 +202,9 @@ private void Awake()
 BepInEx provides a built-in logger you can use to print messages to the console and log file. There are a few log levels depending on what you want to communicate:
 
 ```csharp
-Logger.LogInfo("Everything is working fine"); // general info
-Logger.LogWarning("Something might be wrong"); // non fatal issues
-Logger.LogError("Something went wrong"); // errors
+Log.LogInfo("Everything is working fine"); // general info
+Log.LogWarning("Something might be wrong"); // non fatal issues
+Log.LogError("Something went wrong"); // errors
 ```
 
 Log messages show up in the BepInEx console window that opens alongside the game, and are also written to `BepInEx/LogOutput.log` if you need to check them after closing the game.
@@ -178,7 +218,7 @@ Log messages show up in the BepInEx console window that opens alongside the game
 3. **Launch ULTRAKILL**: Start the game normally via Steam.
 
 :::tip
-To speed up testing, you can set make Rider copy the dll automatically
+To speed up testing, you can make Rider copy the dll automatically
 This is a snippet you can add to your .csproj to make that happen:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">

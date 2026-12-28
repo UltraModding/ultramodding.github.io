@@ -1,7 +1,7 @@
 ---
 title: 2. Editing Game Values
 sidebar_position: 2
-description: ""
+description: "Decompile ULTRAKILL's code, inspect NewMovemen and modify player movement speed."
 ---
 
 # Editing Game Values
@@ -17,7 +17,16 @@ This will introduce you to the core workflow of ULTRAKILL modding: decompile the
 
 ---
 
-Add to your referenced dlls `UnityEngine.PhysicsModule.dll` if you have forgotten it is in [First Mod](./first-mod.mdx)
+### Adding the Physics Reference
+
+Why?\
+NewMovement uses Unity's physics types (Rigidbody, Collider). Without referencing `UnityEngine.PhysicsModule.dll` Rider fails to compile when you access `NewMovement`.
+
+Where?\
+`ULTRAKILL_Data/Managed/UnityEngine.PhysicsModule.dll`
+
+How?\
+Follow the same Dependencies -> Reference... -> Add From... steps from [First Mod](./first-mod.mdx#adding-references).
 
 ---
 
@@ -25,6 +34,7 @@ Add to your referenced dlls `UnityEngine.PhysicsModule.dll` if you have forgotte
 
 Before you can modify the game, you need to read the code. 
 ULTRAKILL's code is in `ULTRAKILL_Data/Managed/Assembly-CSharp.dll`.
+You need to decompile `Assembly-CSharp.dll` because it contains all of ULTRAKILL's scripts into `Assembly-CSharp.dll`
 
 ### With DnSpy
 
@@ -53,6 +63,12 @@ The class that controls player movement is called `NewMovement`. Here's how to f
 - **DnSpy**: In the left panel, expand `Assembly-CSharp` → `Assembly-CSharp.dll` → `(no namespace)`. Scroll to `NewMovement`, or use `Edit` → `Search Assemblies` and type `NewMovement`.
 - **Web Decompiler**: Type `NewMovement` into the search bar at the top left and click the result.
 
+
+#### A Shortcut: Decompile from Your IDE
+
+If switching between your code editor and the decompiler gets tedious, you don't have to.\
+In almost any IDE you can **Ctrl+Click** any class name to have the IDE decompile and display the code.
+
 ---
 
 ### Reading the Decompiled Code
@@ -66,6 +82,7 @@ Breaking this down:
 - `public`: this class is accessible from anywhere in the code
 - `class NewMovement`: the name of the class we're working with
 - `MonoSingleton<NewMovement>`: this means there is only ever **one** instance of `NewMovement` in the game, and you can access it from anywhere using `NewMovement.Instance`. This is very helpful because it means you don't need to find or store a reference to the player, you can just ask for it.
+- Everything after the `MonoSingleton<NewMovement>` is out of scope for this example, but in summary `NewMovement` implements `ITarget` and `IPortalTraveller` (The names are prefixed with an I to distinguish them from classes).
 
 :::note[About Decompiled Code]
 What you're reading is **not** the original source code. The game is compiled for performance which sacrifices human readability for speed, and decompilers reconstruct C# from that. The result is functionally equivalent but will look different from what the developers actually wrote.
@@ -75,26 +92,19 @@ What you're reading is **not** the original source code. The game is compiled fo
 
 ### Finding the Fields You Care About
 
-Scroll past the class declaration and you'll see a long list of fields — these are the variables that hold the player's state. The ones most relevant to movement are near the top:
+Scroll past the class declaration and you'll see a long list of fields, these are the variables that hold the player's state. The ones most relevant to movement are near the top:
 ```csharp
 public float walkSpeed;
 public float jumpPower;
 ```
 
-Fields marked `public` can be read and written from other classes including your mod. Fields marked `private` cannot be accessed directly from outside the class, which you'll need to work around using [Harmony patches or reflection](../wiki/Harmony.mdx).
+Fields marked `public` can be read and written from other classes including your mod. Fields marked `private` cannot be accessed directly from outside the class, which you'll need to work around using either: (Recommended) [Publicizer](../wiki/Publicizer.mdx), [Reflection](../wiki/Reflection.mdx), [Harmony patches](../wiki/Harmony.mdx).
 
-`walkSpeed` is exactly what it sounds like the speed the player walks at. That's what we'll be modifying.
-
----
-
-### A Shortcut: Decompile from Your IDE
-
-If switching between your code editor and the decompiler gets tedious, you don't have to. In almost any IDE you can **Ctrl+Click** any class name to have the IDE decompile and display the code..
+`walkSpeed` is exactly what it sounds like, the speed the player walks at. That's what we'll be modifying.
 
 ---
 
-### Adding Speed to the Player
-
+## Adding Speed to the Player
 
 {/* <!-- TODO: Walkthrough where speed is stored, how to read/modify it -->
 <!-- TODO: Plugin config next mod to configure speed, maybe slider for multiplier -->

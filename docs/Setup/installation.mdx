@@ -63,10 +63,21 @@ If those files are in a different folder ULTRAKILL ignores them and BepInEx neve
 
 ### Step 3: Initial Setup
 
-1. **Launch ULTRAKILL** and let it reach the main menu, all of the necessary files will be automatically created by BepInEx
-2. **Close ULTRAKILL**
+:::warning[For non windows users]
+Open steam and go to ULTRAKILL's **Properties**\
+In the **General** tab **Launch Options** add: `WINEDLLOVERRIDES="winhttp=n,b" %command%`\
 
+Why?\
+Proton/Wine has its own built-in winhttp and uses it by default, so `winhttp=n,b` tells it to load the native (n) `winhttp.dll` in the ULTRAKILL folder first, falling back to built-in (b).
+:::
 
+1. Launch ULTRAKILL and let it reach the main menu, all of the necessary files will be automatically created by BepInEx
+2. Close ULTRAKILL
+3. Check if `BepInEx/config/BepInEx.cfg` and `BepInEx/plugins/` exist inside the ULTRAKILL folder
+
+Why:\
+You do this once after extracting BepInEx so BepInEx generates `BepInEx/config/BepInEx.cfg`, `BepInEx/plugins/`, and `BepInEx/LogOutput.log`\
+Without this `BepInEx.cfg` will not exist in Step 4
 
 ### Step 4: Configure BepInEx for Development
 
@@ -74,45 +85,58 @@ If those files are in a different folder ULTRAKILL ignores them and BepInEx neve
 2. **Open the config folder**
 3. **Edit BepInEx.cfg** with Notepad or any text editor
 
-Make these changes:
-
+4. Make these changes:
 ```ini
-# Find this line and change it:
+# Under [Chainloader] find and change `HideManagerGameObject` to true
+# It should look like this
 HideManagerGameObject = true
+# This hides BepInEx's internal manager GameObject so ULTRAKILL cannot destroy your mode when changing scenes.
 
-# Under [Logging.Console] section, change:
+# Under [Logging.Console] find and change `Enabled` to true
+# It should look like this
 Enabled = true
+# This makes a live terminal window open along with your game, so you can watch your mods logs in real time
 ```
+
+5. **Save** Don't forget to save the file!
 
 ### Step 5: Verify BepInEx is working
 
 1. **Launch ULTRAKILL again**
-2. **Look for a console window** that opens alongside the game, if it isn't than double check everything
-3. **Check the console output** for any error messages, ignore any errors from ultrakill, you can also look at ULTRAKILL's built in console by pressing F8
-
-:::warning[For non windows users]
-Open steam and go to ULTRAKILL's **Properties**
-
-In the **General** tab **Launch Options** add: `WINEDLLOVERRIDES="winhttp=n,b" %command%`
-:::
+2. **Look for a console window** that opens alongside the game, if it isn't then make sure BepInEx/LogOutput.log exists (if it isn't check everything from Step 2), if it updated, and if you have set `Enabled = true` in the correct spot (Ref Step 4)
+3. **Check the console output**: This shows game logs, and plugin logs. White text is Debug logs, Yellow text is Warnings and Red text is Errors.
 
 ## Development Tools Setup
 
-### Jetbrains Rider Setup
+### JetBrains Rider Setup
 
-1. **Download and install Jetbrains Rider** from the [official website](https://www.jetbrains.com/rider/download/).
-2. **Follow the instructions on the website**
+Why?\
+JetBrains is an IDE (Integrated Development Environment) used to write C# code, it contains tons of features to make writing it as easy as possible.
+
+1. **Prerequisites**: Make sure the .NET SDK is installed [Dotnet Download](https://dotnet.microsoft.com/en-us/download)
+2. **Download and install Jetbrains Rider** from the [official website](https://www.jetbrains.com/rider/download/).
+3. **Follow the instructions on the website**
 
 ### DnSpy Setup
 
-1. **Download dnSpy** from the [GitHub releases page](https://github.com/dnSpy/dnSpy/releases).
-2. **Extract the downloaded zip file** to a folder of your choice.
-3. **Run dnSpy.exe** to open the application.
-4. **Open the ULTRAKILL assembly**:
+Why?\
+ULTRAKILL's code is compiled into `.dll` files that you cannot read in a text editor.\
+A decompiler converts thise `.dll` files back into readable C# code.
+
+:::warning[Non-windows users]
+DnSpy is Windows only, you can use JetBrain Rider's built-in decompiler or the Basic Decompiler Website listed in [Required Software](./installation#required-software)
+:::
+
+1. **Prerequisites**: Make sure the .NET SDK is installed [Dotnet Download](https://dotnet.microsoft.com/en-us/download)
+2. **Download dnSpy** from the [GitHub releases page](https://github.com/dnSpy/dnSpy/releases).
+3. **Extract the downloaded zip file** to a folder of your choice.
+4. **Run dnSpy.exe** to open the application.
+5. **Open the ULTRAKILL assembly**:
    - Click `File` > `Open...`
    - Navigate to your ULTRAKILL installation folder
    - Select `ULTRAKILL_Data\Managed\Assembly-CSharp.dll`
-5. **Optional but recommended** try to open a .dll file and set DnSpy as the default program for .dll files so you can open them by double clicking them.
+      - `Assembly-CSharp.dll` holds ULTRAKILL's code (weapons, enemies, player movement)
+5. **Optional but recommended** try to open a .dll file and set DnSpy as the default program for .dll files, this lets you immediately inspect any game or mod dll.
 
 ## What's Next?
 

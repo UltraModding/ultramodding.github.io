@@ -9,7 +9,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 
 In this guide, you'll create a simple **"Hello World"** BepInEx plugin for ULTRAKILL.
 
-:::info Prerequisites
+:::info[Prerequisites]
 Make sure you've completed the [Installation & Setup](../Setup/installation.mdx) guide before continuing. You'll need BepInEx installed and JetBrains Rider ready.
 :::
 
@@ -36,11 +36,11 @@ In this screenshot these 3 highlighted areas are the most important currently
 
 This is where you'll spend most of your time. When you open or create a file it will appear here as a tab.
 
-Rider helps you write code with:
-- **Autocomplete** press `Ctrl+Space` to suggest completions as you type
-- **Error highlighting** red underlines mean something is wrong, hover over them to see why
-- **Quick fixes** click the lightbulb (or press `Alt+Enter`) on a highlighted issue to see fix suggestions
-- **Go to definition** `Ctrl+Click` any class or method to jump to where it's defined
+Code Editors helps you write code with:
+- **Autocomplete**: Press `Ctrl+Space` to suggest completions as you type
+- **Error highlighting**: Red underlines mean something is wrong, hover over them to see why
+- **Quick fixes**: Click the lightbulb which is located next to the line number (or press `Alt+Enter`) on a highlighted issue to see basic fix suggestions
+- **Go to definition**: `Ctrl+Click` any class or method to jump to where it's defined
 
 :::tip
 If the editor looks overwhelming, don't worry, you only need to focus on the file that's open. Everything else is just there when you need it.
@@ -61,9 +61,9 @@ If you can't see the Explorer, press `Alt+1` to open it.
 
 The Builder is how you compile your mod into a `.dll` file that ULTRAKILL can load.
 
-- **Build** Click the hammer icon to compile your project
-- **Errors** If something is wrong with your code, they'll appear here with a description and a link to the exact line
-- **Output path** Your compiled `.dll` will be placed in `bin/Debug/netstandard2.1/` inside your project folder, this is the file you copy into `BepInEx/plugins/`
+- **Build**: Click the hammer icon to compile your project  (Or press `Control+Shift+B`)
+- **Errors**: If something is wrong with your code, they'll appear here with a description and a link to the exact line
+- **Output path**: Your compiled `.dll` will be placed in `bin/Debug/netstandard2.1/` inside your project folder, this is the file you copy into `BepInEx/plugins/`
 
 :::tip
 Always check the Builder output after compiling a successful build shows `Build succeeded` with 0 errors. If there are errors, fix them before copying the `.dll` to your plugins folder, otherwise the old version of your mod will still be running.
@@ -122,9 +122,9 @@ namespace MyFirstMod
 ### Plugin Explained
 
 The three strings in `[BepInPlugin]` are:
-- **GUID** A unique ID for your mod, convention is `yourname.gamename.modname`. This should be unique, if two mods share the same GUID BepInEx will refuse to load one of them
-- **Name** The display name of your mod, this is what shows up in the BepInEx console and log file
-- **Version** Follows `major.minor.patch` format
+- **GUID**: A unique ID for your mod, convention is `yourname.gamename.modname`. This should be unique, if two mods share the same GUID BepInEx will refuse to load one of them
+- **Name**: The display name of your mod, this is what shows up in the BepInEx console and log file
+- **Version**: Follows `major.minor.patch` format
 
 #### The class
 ```csharp
@@ -173,9 +173,9 @@ Log messages show up in the BepInEx console window that opens alongside the game
 
 ## Compiling and Testing
 
-1. **Build the project** — In Rider, Press the hammer (In the Green Box [Shown here](#the-ui-explained)). If there are no errors, your `.dll` will be output to `bin/Debug/netstandard2.1/MyFirstMod.dll` inside your project folder.
-2. **Copy the `.dll`** — Navigate to your ULTRAKILL installation folder, go into `BepInEx/plugins/`, and paste `MyFirstMod.dll` there. Launch ULTRAKILL, get to the main menu, then close if it doesn't exist.
-3. **Launch ULTRAKILL** — Start the game normally via Steam.
+1. **Build the project**: In Rider, Press the hammer (In the Green Box [Shown here](#the-ui-explained)). If there are no errors, your `.dll` will be output to `bin/Debug/netstandard2.1/MyFirstMod.dll` inside your project folder.
+2. **Copy the `.dll`**: Navigate to your ULTRAKILL installation folder, go into `BepInEx/plugins/`, and paste `MyFirstMod.dll` there. Launch ULTRAKILL, get to the main menu, then close if it doesn't exist.
+3. **Launch ULTRAKILL**: Start the game normally via Steam.
 
 :::tip
 To speed up testing, you can set make Rider copy the dll automatically

@@ -10,7 +10,7 @@ In this guide you'll build on what you learned in [Your First Mod](./first-mod.m
 
 This will introduce you to the core workflow of ULTRAKILL modding: decompile the game's code, find what you need, and patch it.
 
-:::info Prerequisites
+:::info[Prerequisites]
 - Completed [Your First Mod](./first-mod.mdx)
 - Either [DnSpy](https://github.com/dnSpy/dnSpy) installed **or** access to the [web decompiler](https://dll_decompiler.dolfelive.org/)
 :::
@@ -33,7 +33,7 @@ ULTRAKILL's code is in `ULTRAKILL_Data/Managed/Assembly-CSharp.dll`.
    - (Top left) Click `File` > `Open`
    - Navigate to your ULTRAKILL installation folder
    - Select `ULTRAKILL_Data\Managed\Assembly-CSharp.dll`
-3. **Optional but recommended** — Set DnSpy as the default program for `.dll` files so you can open them by double-clicking.
+3. **Optional but recommended**: Set DnSpy as the default program for `.dll` files so you can open them by double-clicking.
 
 ### With the Web Decompiler
 
@@ -63,11 +63,11 @@ public class NewMovement : MonoSingleton<NewMovement>, ITarget, IPortalTraveller
 ```
 
 Breaking this down:
-- `public` — this class is accessible from anywhere in the code
-- `class NewMovement` — the name of the class we're working with
-- `MonoSingleton<NewMovement>` — this means there is only ever **one** instance of `NewMovement` in the game, and you can access it from anywhere using `NewMovement.Instance`. This is very helpful because it means you don't need to find or store a reference to the player, you can just ask for it.
+- `public`: this class is accessible from anywhere in the code
+- `class NewMovement`: the name of the class we're working with
+- `MonoSingleton<NewMovement>`: this means there is only ever **one** instance of `NewMovement` in the game, and you can access it from anywhere using `NewMovement.Instance`. This is very helpful because it means you don't need to find or store a reference to the player, you can just ask for it.
 
-:::note About Decompiled Code
+:::note[About Decompiled Code]
 What you're reading is **not** the original source code. The game is compiled for performance which sacrifices human readability for speed, and decompilers reconstruct C# from that. The result is functionally equivalent but will look different from what the developers actually wrote.
 :::
 

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkultrakill_modding=self.webpackChunkultrakill_modding||[]).push([["431"],{9328(l){l.exports=JSON.parse('{"metadata":{"permalink":"/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

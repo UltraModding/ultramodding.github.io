@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["733"],{2455(e){e.exports=JSON.parse('{"categoryGeneratedIndex":{"title":"Setup","slug":"/category/setup","permalink":"/category/setup","sidebar":"tutorialSidebar","navigation":{"next":{"title":"Getting Started","permalink":"/Setup/getting-started"}}}}')}}]);

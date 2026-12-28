@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkultrakill_modding=self.webpackChunkultrakill_modding||[]).push([["452"],{5146(t,e,l){l.r(e),l.d(e,{default:()=>n});var u=l(3420),r=l(1509),d=l(5291);function n(){let{siteConfig:t}=(0,r.A)();return(0,u.jsx)(d.rd,{to:"/Setup/getting-started"})}}}]);

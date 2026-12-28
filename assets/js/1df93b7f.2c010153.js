@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["452"],{5146(e,t,s){s.r(t),s.d(t,{default:()=>a});var u=s(3420),r=s(1509),n=s(5291);function a(){let{siteConfig:e}=(0,r.A)();return(0,u.jsx)(n.rd,{to:"/Setup/getting-started"})}}}]);
